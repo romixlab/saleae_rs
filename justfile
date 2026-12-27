@@ -25,11 +25,10 @@ lint:
     cargo fmt --all --check
     cargo clippy --workspace --all-targets -- -D warnings
 
-# With tpm on PATH: tpm install (kept-releases stack, one copy on PATH); otherwise: cargo install
 # Build and install saleae on this PC; completion: source <(COMPLETE=bash saleae)
 install:
     cargo build --profile deploy --locked -p saleae_cli
-    if command -v tpm >/dev/null; then tpm install target/deploy/saleae; else cargo install --locked --path crates/saleae_cli; fi
+    cargo install --locked --path crates/saleae_cli
 
 # Bring this PC up to main: pull, install, check --version against main
 deploy:
