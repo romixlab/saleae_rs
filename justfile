@@ -33,7 +33,7 @@ install:
 
 # Bring this PC up to main: pull, install, check --version against main
 deploy:
-    if command -v tpm >/dev/null; then tpm repos pull saleae_rs; else git pull --ff-only; fi
+    git pull --ff-only
     just install
     saleae --version | grep -q "($(git rev-parse --short HEAD)" || { echo "saleae --version does not show $(git rev-parse --short HEAD)"; saleae --version; exit 1; }
     saleae --version
